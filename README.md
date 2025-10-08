@@ -91,3 +91,14 @@ Environment variables:
 
 - Frontend: `public/.env` should define `REACT_APP_LOCALHOST_KEY` (e.g., luma-user)
 - Backend: `server/.env` should define `PORT=5000` and `MONGO_URL=mongodb://localhost:27017/luma`
+
+### Seed data
+
+Create demo users quickly:
+
+```shell
+cd server
+npm run seed
+```
+
+This creates: `ir_taza`, `fahad`, `test1`, `test2`, `test3` with password `password123` and a placeholder avatar.
