@@ -2,9 +2,14 @@
 
 Luma is a modern, realtime chat application built with the MERN stack and Socket.io.
 
-![login page](./images/snappy_login.png)
+Key features:
 
-![home page](./images/snappy.png)
+- Light/dark theme toggle with persisted preference
+- Beautiful glass UI with responsive layout
+- Realtime messaging via Socket.io
+- Online presence (Active/Offline) and unread badges per contact
+- Avatar picker with customization (seed, count, hue, saturation, frame)
+- Auth (register/login), profile avatar setup
 
 ## Installation Guide
 
@@ -20,8 +25,8 @@ Both should be installed and make sure mongodb is running.
 #### First Method
 
 ```shell
-git clone https://github.com/koolkishan/chat-app-react-nodejs
-cd chat-app-react-nodejs
+git clone git@github.com:devirtazamajid01/luma-chat-app.git
+cd luma-chat-app
 ```
 
 Now rename env files from .env.example to .env
@@ -35,37 +40,37 @@ mv .env.example .env
 cd ..
 ```
 
-Now install the dependencies
+Now install the dependencies (npm or yarn)
 
 ```shell
 cd server
-yarn
+npm install
 cd ..
 cd public
-yarn
+npm install
 ```
 
 We are almost done, Now just start the development server.
 
-For Frontend.
+For Frontend
 
 ```shell
 cd public
-yarn start
+npm start
 ```
 
-For Backend.
+For Backend
 
 Open another terminal in folder, Also make sure mongodb is running in background.
 
 ```shell
 cd server
-yarn start
+npm start
 ```
 
 Done! Now open localhost:3000 in your browser.
 
-#### Second Method
+#### Second Method (Docker)
 
 - This method requires docker and docker-compose to be installed in your system.
 - Make sure you are in the root of your project and run the following command.
@@ -80,4 +85,9 @@ after the build is complete run the containers using the following command
 docker compose up
 ```
 
-now open localhost:3000 in your browser.
+Now open http://localhost:3000 in your browser. API runs at http://localhost:5000.
+
+Environment variables:
+
+- Frontend: `public/.env` should define `REACT_APP_LOCALHOST_KEY` (e.g., luma-user)
+- Backend: `server/.env` should define `PORT=5000` and `MONGO_URL=mongodb://localhost:27017/luma`
